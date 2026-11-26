@@ -1,0 +1,70 @@
+{% extends '_base.html' %}
+{% load static %}
+{% load jalali_tags %}
+{% block title %}آچارین | تعمیر لوازم خانگی در مشهد{% endblock %}
+{% block body %}
+
+
+<section class="request_section">
+
+    <div class="site-breadcrumb">
+        <a href="{% url 'home:homes' %}">خانه</a>
+        <span aria-current="page">ثبت درخواست</span>
+    </div>
+
+    <div class="request-container">
+
+        <div class="hero-form">
+                    <form method="post" action="{% url 'home:clients' %}" autocomplete="on">
+                        {% csrf_token %}
+
+                        <h2>ثبت درخواست تعمیر</h2>
+                        <p>اطلاعات خود را وارد کنید؛ کارشناسان ما در کوتاه‌ترین زمان با شما تماس می‌گیرند.</p>
+
+
+                        <label for="client-name">نام و نام خانوادگی
+                            <input id="client-name" type="text" name="Cname" autocomplete="name" value="
+
+                                    {% if form_user %}{{ form_user.instance.first_name }} {{ form_user.instance.last_name }}{% endif %}"
+                                   placeholder="نام و نام خانوادگی" required>
+                        </label>
+                        <label for="client-phone">شماره تماس
+                            <input id="client-phone" type="tel" name="tel" autocomplete="tel" inputmode="tel"
+                                   value="{% if form_profile %}{{ form_profile.instance.tel }}{% endif %}"
+                                   placeholder="شماره تماس" required>
+                        </label>
+                        <label for="device-type">نوع دستگاه
+                            <select id="device-type" name="device_type" required>
+                                <option value="">انتخاب کنید</option>
+                                <option value="ref and freez">یخچال و فریزر</option>
+                                <option value="laundry">ماشین لباسشویی</option>
+                                <option value="dishwasher">ماشین ظرفشویی</option>
+                                <option value="food procs">غذاساز</option>
+                                <option value="coffe maker">قهوه ساز</option>
+                                <option value="others">سایر</option>
+                            </select>
+                        </label>
+                        <label for="client-description">توضیح مشکل
+                            <textarea id="client-description" name="information" rows="4"
+                                      placeholder="شرح مختصر مشکل پیش آمده"></textarea>
+                        </label>
+                        <div class="btn-box">
+                            <button type="submit" aria-label="ارسال درخواست تعمیر"><i class="bi bi-send-fill"
+                                                                                      aria-hidden="true"></i> ارسال
+                                درخواست
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+
+        <!-- تصویر -->
+        <div
+                class="request-banner"
+                aria-hidden="true">
+        </div>
+
+    </div>
+
+</section>
+{% endblock %}

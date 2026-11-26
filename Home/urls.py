@@ -11,10 +11,10 @@ urlpatterns = [
     path('detail_new/<str:slug>', views.detail_new, name='detail_new'),
     path('search', views.search_results, name='search_results'),
     path('repair', views.clients, name='clients'),
+    path("request/", views.clients, name='clients'),
     path('comments', views.comments, name='comments'),
     path('about', views.about, name='about'),
     path('contact', views.contact, name='contact'),
-
     path('management/', management_views.management_dashboard, name='management_dashboard'),
     path('management/<str:section>/', management_views.management_list, name='management_list'),
     path('management/<str:section>/add/', management_views.management_form, name='management_create'),

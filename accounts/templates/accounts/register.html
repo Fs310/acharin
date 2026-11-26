@@ -5,15 +5,15 @@
 
 {% block body %}
     <section class="register-section">
-        <div class="site-breadcrumb auth-breadcrumb">
+        <div class="site-breadcrumb">
             <a href="{% url 'home:homes' %}">خانه</a>
             <span aria-current="page">عضویت</span>
         </div>
 
         <div class="register-container">
             <div class="register-form-box">
-                <h2>ثبت عضویت</h2>
-                <p>لطفاً اطلاعات خود را وارد کنید</p>
+                <h1>ثبت عضویت</h1>
+                <p>لطفاً اطلاعات خود را کامل وارد کنید</p>
 
                 <form method="post" novalidate>
                     {% csrf_token %}
@@ -22,8 +22,8 @@
 
                     {% for field in form %}
                         {% if field.errors %}<p class="form-error">{{ field.errors.0 }}</p>{% endif %}
-                        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
-                        {{ field }}
+                        <label for="{{ field.id_for_label }}">{{ field.label }}{{ field }}</label>
+
                     {% endfor %}
 
                     <button type="submit">ایجاد حساب کاربری</button>
@@ -36,6 +36,13 @@
             </div>
 
             <div class="register-banner">
+                <div class="banner-top">
+                    <span class="hero-badge">آچارین همیشه در کنار شما</span>
+                    <h2>با عضویت در سایت،</h2>
+                    <h2><span class="register-highlight">تجربه ای بهتر</span> داشته باشید</h2>
+                    <p>با ایجاد حساب کاربری در آچارین، درخواست‌های تعمیر خود را مدیریت کنید.</p>
+                    <p>و از خدمات و امکانات ویژه بهره مند شوید.</p>
+                </div>
                 <div class="register-banner-image">
                     <img src="{% static 'img/ban1.png' %}" alt="خدمات آچارین">
                     <div class="register-stats">
@@ -59,13 +66,7 @@
 
                 </div>
 
-                <div class="banner-top">
-                    <span class="hero-badge">آچارین همیشه در کنار شما</span>
-                    <h2>با عضویت در سایت،</h2>
-                    <h2><span class="register-highlight">تجربه ای بهتر</span> داشته باشید</h2>
-                    <p>با ایجاد حساب کاربری در آچارین، درخواست‌های تعمیر خود را مدیریت کنید.</p>
-                    <p>و از خدمات و امکانات ویژه بهره مند شوید.</p>
-                </div>
+
 
                 <div class="about-stats">
                     <div class="stat-box"><span class="stat-number">1000+</span><span class="stat-title">تعمیر موفق</span></div>

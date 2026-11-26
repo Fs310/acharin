@@ -164,7 +164,7 @@ def clients(request):
         client_form = ClientForm()
         request_form = ServiceRequestForm()
 
-    return render(request, 'Home/home.html', {
+    return render(request, 'Home/request.html', {
         'client_form': client_form,
         'request_form': request_form,
     })

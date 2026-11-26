@@ -4,7 +4,11 @@
 {% block title %}تماس با ما{% endblock %}
 
 {% block body %}
-    <section class="contact-hero">
+
+    <header class="contact-hero">
+        <img class="hero-img" src="{% static 'img/service-banner.png' %}"
+             alt="بنر خدمات تعمیرات تخصصی لوازم خانگی آچارین در مشهد"
+             loading="eager" fetchpriority="high" decoding="async">
         <div class="container-fluid">
             <div class="contact-hero-content">
                 <div class="contact-hero-text">
@@ -13,7 +17,7 @@
                 </div>
             </div>
         </div>
-    </section>
+    </header>
 
     <nav class="site-breadcrumb" aria-label="مسیر صفحه">
         <a href="{% url 'home:homes' %}">خانه</a>
@@ -30,11 +34,13 @@
                 <form>
                     <div class="form-group">
                         <label for="contact-name">نام و نام خانوادگی</label>
-                        <input id="contact-name" type="text" name="name" placeholder="نام و نام خانوادگی" autocomplete="name">
+                        <input id="contact-name" type="text" name="name" placeholder="نام و نام خانوادگی"
+                               autocomplete="name">
                     </div>
                     <div class="form-group">
                         <label for="contact-phone">شماره تماس</label>
-                        <input id="contact-phone" type="tel" name="phone" placeholder="شماره تماس" autocomplete="tel" dir="ltr">
+                        <input id="contact-phone" type="tel" name="phone" placeholder="شماره تماس" autocomplete="tel"
+                               dir="ltr">
                     </div>
                     <div class="form-group">
                         <label for="contact-message">پیام شما</label>
@@ -56,7 +62,8 @@
                     </a>
                     <a class="info-box" href="tel:09354393735">
                         <span class="info-icon"><i class="bi bi-phone" aria-hidden="true"></i></span>
-                        <span class="info-content"><strong>شماره موبایل</strong><span dir="ltr">09354393735</span></span>
+                        <span class="info-content"><strong>شماره موبایل</strong><span
+                                dir="ltr">09354393735</span></span>
                     </a>
                     <div class="info-box">
                         <span class="info-icon"><i class="bi bi-geo-alt" aria-hidden="true"></i></span>
@@ -71,17 +78,17 @@
         </div>
     </section>
 
-    <section class="service-cta" aria-labelledby="cta-title">
-        <div class="cta-image">
-            <img src="{% static 'img/order.png' %}" alt="کارشناس آچارین" loading="lazy" decoding="async" width="250" height="250">
+   <section class="page-cta" aria-labelledby="cta-title">
+    <div class="cta-image">
+        <img src="{% static 'img/order.png' %}" alt="کارشناس آچارین برای ثبت درخواست تعمیر" loading="lazy" decoding="async" width="250" height="250">
+    </div>
+    <div class="cta-content">
+        <h2 class="cta-title" id="cta-title">خدمات مورد نظر خود را پیدا نکردید؟</h2>
+        <p class="cta-text">با ما تماس بگیرید تا در سریع‌ترین زمان با شما ارتباط بگیریم.</p>
+        <div class="btn-box">
+            <a href="tel:09353593735" class="tel-btn" aria-label="تماس با شماره ۰۹۳۵۳۵۹۳۷۳۵">۰۹۳۵۳۵۹۳۷۳۵ <i class="bi bi-telephone-fill" aria-hidden="true"></i></a>
+            <a class="form-btn" href="{% url 'home:clients' %}#request-form" aria-label="ثبت درخواست تعمیر"><i class="bi bi-chat-right-text-fill" aria-hidden="true"></i> ثبت درخواست تعمیر</a>
         </div>
-        <div class="cta-content">
-            <h2 id="cta-title">همین حالا با ما تماس بگیرید</h2>
-            <p>با ما تماس بگیرید تا در سریع‌ترین زمان با شما ارتباط بگیریم.</p>
-            <div class="btn-box">
-                <a href="{% url 'home:homes' %}#request-form" class="form-btn"><i class="bi bi-chat-right-text-fill" aria-hidden="true"></i> ثبت درخواست تعمیر</a>
-                <a href="tel:09354393735" class="tel-btn" dir="ltr"><i class="bi bi-telephone-fill" aria-hidden="true"></i> 09354393735</a>
-            </div>
-        </div>
-    </section>
+    </div>
+</section>
 {% endblock %}

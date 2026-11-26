@@ -16,4 +16,5 @@ urlpatterns = [
     path("history/", views.history, name='history'),
     path('detail_history/<int:id>', views.detail_history, name='detail_history'),
     path('submit_review/<int:factor_id>/<int:service_id>', views.submit_review, name='submit_review'),
+
 ]

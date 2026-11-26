@@ -7,7 +7,8 @@
     <section class="main slider_section" aria-labelledby="hero-title">
         <img class="hero-img" src="{% static 'img/hero.png' %}" alt="تعمیرکار در حال تعمیر لوازم خانگی" loading="eager"
              fetchpriority="high" decoding="async">
-        <img class="hero2-img" src="{% static 'img/hero2.png' %}" alt="تعمیرکار در حال تعمیر لوازم خانگی" loading="eager"
+        <img class="hero2-img" src="{% static 'img/hero2.png' %}" alt="تعمیرکار در حال تعمیر لوازم خانگی"
+             loading="eager"
              fetchpriority="high" decoding="async">
         <div class="container-fluid">
             <div class="hero-wrapper">
@@ -30,7 +31,7 @@
                                 <h3 class="name">تعمیر در محل</h3></div>
                             <div class="box">
                                 <div class="icon-i"><i class="bi bi-star-fill" aria-hidden="true"></i></div>
-                                <h3 class="name">بیش از ۵۰۰ تعمیر موفق در سطح شهر</h3></div>
+                                <h3 class="name">بیش از ۵۰۰ تعمیر موفق </h3></div>
                         </div>
                     </div>
                 </div>
@@ -41,10 +42,10 @@
                         <h2>ثبت درخواست تعمیر</h2>
                         <p>اطلاعات خود را وارد کنید؛ کارشناسان ما در کوتاه‌ترین زمان با شما تماس می‌گیرند.</p>
                         <label for="client-name">نام و نام خانوادگی
-                            <input id="client-name" type="text" name="Cname" autocomplete="name" value="
-
-                                    {% if form_user %}{{ form_user.instance.first_name }} {{ form_user.instance.last_name }}{% endif %}"
-                                   placeholder="نام و نام خانوادگی" required>
+                            <input id="client-name" type="text" name="Cname" autocomplete="name"
+                                   placeholder="نام و نام خانوادگی" required
+                                   value="
+                                           {% if form_user %}{{ form_user.instance.first_name }} {{ form_user.instance.last_name }}{% endif %}">
                         </label>
                         <label for="client-phone">شماره تماس
                             <input id="client-phone" type="tel" name="tel" autocomplete="tel" inputmode="tel"
@@ -53,7 +54,7 @@
                         </label>
                         <label for="device-type">نوع دستگاه
                             <select id="device-type" name="device_type" required>
-                                <option value="">انتخاب کنید</option>
+                                <option value="">نوع دستگاه را انتخاب کنید</option>
                                 <option value="ref and freez">یخچال و فریزر</option>
                                 <option value="laundry">ماشین لباسشویی</option>
                                 <option value="dishwasher">ماشین ظرفشویی</option>
@@ -145,6 +146,24 @@
                                 </div>
                             </a>
                         </article>
+                    {% empty %}
+
+                        <div class="client-empty">
+
+                            <i
+                                    class="bi bi-chat-square-text"
+                                    aria-hidden="true"
+                            ></i>
+
+                            <h2>
+                                هنوز نظری ثبت نشده است
+                            </h2>
+
+                            <p>
+                                اولین نفری باشید که تجربه خود را با ما به اشتراک می‌گذارد.
+                            </p>
+
+                        </div>
                     {% endfor %}
                 </div>
                 <div class="btn-box"><a href="{% url 'home:services' %}"
@@ -180,6 +199,24 @@
 
                             </div>
                         </article>
+                    {% empty %}
+
+                        <div class="client-empty">
+
+                            <i
+                                    class="bi bi-chat-square-text"
+                                    aria-hidden="true"
+                            ></i>
+
+                            <h2>
+                                هنوز نظری ثبت نشده است
+                            </h2>
+
+                            <p>
+                                اولین نفری باشید که تجربه خود را با ما به اشتراک می‌گذارد.
+                            </p>
+
+                        </div>
                     {% endfor %}
                 </div>
                 <div class="btn-box"><a href="{% url 'home:comments' %}" aria-label="مشاهده همه نظرات مشتریان">مشاهده
@@ -212,6 +249,24 @@
                                 </div>
                             </a>
                         </article>
+                    {% empty %}
+
+                        <div class="client-empty">
+
+                            <i
+                                    class="bi bi-chat-square-text"
+                                    aria-hidden="true"
+                            ></i>
+
+                            <h2>
+                                هنوز نظری ثبت نشده است
+                            </h2>
+
+                            <p>
+                                اولین نفری باشید که تجربه خود را با ما به اشتراک می‌گذارد.
+                            </p>
+
+                        </div>
                     {% endfor %}
                 </div>
                 <div class="btn-box"><a href="{% url 'home:new' %}" aria-label="مشاهده آرشیو مقالات آموزشی">آرشیو
@@ -249,7 +304,7 @@
                     <div class="action-btn"><a href="tel:09353593735" class="tel-btn"
                                                aria-label="تماس با شماره ۰۹۳۵۳۵۹۳۷۳۵">۰۹۳۵۳۵۹۳۷۳۵ <i
                             class="bi bi-telephone-fill" aria-hidden="true"></i></a><a class="form-btn"
-                                                                                       href="{% url 'home:homes' %}#request-form"
+                                                                                       href="{% url 'home:clients' %}#request-form"
                                                                                        aria-label="ثبت درخواست تعمیر"><i
                             class="bi bi-chat-right-text-fill" aria-hidden="true"></i> ثبت درخواست تعمیر</a></div>
                 </div>

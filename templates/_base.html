@@ -65,7 +65,7 @@
                                     <li><a class="dropdown-item" href="{% url 'accounts:logout_user' %}">خروج</a></li>
                                 </ul>
                             </li>
-                        {% elif user.is_authenticated %}
+{#                        {% elif user.is_authenticated %}#}
                             <li class="nav-item dropdown">
                                 <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
                                    aria-expanded="false" aria-label="منوی کاربری">کاربر ({{ user.username }})</a>
@@ -81,12 +81,12 @@
                         {% endif %}
                     </ul>
                     <div class="mobile-nav-footer d-lg-none">
-                        <a class="btn btn-warning w-100 text-white py-3" href="{% url 'home:homes' %}#request-form"
+                        <a class="btn btn-warning w-100 text-white py-3" href="{% url 'home:clients' %}#request-form"
                            aria-label="ثبت درخواست تعمیر">درخواست تعمیر</a>
                     </div>
                 </div>
                 <div class="btn-box d-none d-lg-block">
-                    <a href="{% url 'home:homes' %}#request-form" aria-label="ثبت درخواست تعمیر">درخواست تعمیر</a>
+                    <a href="{% url 'home:clients' %}#request-form" aria-label="ثبت درخواست تعمیر">درخواست تعمیر</a>
                 </div>
             </nav>
         </div>
@@ -102,10 +102,10 @@
             <section class="footer-titer information">
                 <h4>اطلاعات تماس</h4>
                 <address class="icons">
-                    <div class="icon"><i class="bi bi-phone" aria-hidden="true"></i><a href="tel:09123456789"
-                                                                                       aria-label="تماس با شماره 09123456789">09123456789</a></div>
+                    <div class="icon"><i class="bi bi-phone" aria-hidden="true"></i><a href="tel:09353593735"
+                                                                                       aria-label="تماس با شماره 09353593735">09353593735</a></div>
                     <div class="icon"><i class="bi bi-telephone" aria-hidden="true"></i><a href="tel:05131234567"
-                                                                                           aria-label="تماس با شماره 05131234567">0513-1234567</a></div>
+                                                                                           aria-label="تماس با شماره 05131234567">09353593735</a></div>
                     <div class="icon"><i class="bi bi-pin-map" aria-hidden="true"></i><a href="https://maps.google.com/"
                                                                                          target="_blank" rel="noopener noreferrer"
                                                                                          aria-label="نمایش آدرس روی نقشه">مشهد - بلوار جانباز</a></div>
@@ -124,13 +124,13 @@
                 </ul>
             </nav>
             <nav class="footer-titer menus" aria-label="دسترسی سریع">
-                <h4>دسترسی سریع</h4>
+                <h4>لینک ها</h4>
                 <ul>
                     <li><a href="{% url 'home:homes' %}">خانه</a></li>
                     <li><a href="{% url 'home:services' %}">خدمات</a></li>
                     <li><a href="{% url 'home:about' %}">درباره ما</a></li>
                     <li><a href="{% url 'home:contact' %}">تماس با ما</a></li>
-                    <li><a href="{% url 'home:homes' %}#request-form">ثبت درخواست تعمیر</a></li>
+                    <li><a href="{% url 'home:clients' %}#request-form">ثبت درخواست تعمیر</a></li>
                 </ul>
             </nav>
             <section class="footer-titer social">

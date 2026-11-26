@@ -11,7 +11,7 @@
 
     <div class="invoices-container">
 
-        <nav class="invoices-breadcrumb" aria-label="مسیر صفحه">
+        <nav class="site-breadcrumb" aria-label="مسیر صفحه">
             <a href="{% url 'home:homes' %}">خانه</a>
             <a href="{% url 'accounts:profile' %}">حساب کاربری</a>
             <span aria-current="page">فاکتورهای من</span>
@@ -105,7 +105,7 @@
                                 </td>
 
                                 <td>
-                                    <span class="invoice-number">
+                                    <span class="invoices-number">
                                         #{{ invoice.id }}
                                     </span>
                                 </td>
@@ -115,7 +115,7 @@
                                 </td>
 
                                 <td>
-                                    <strong class="invoice-price">
+                                    <strong class="invoices-price">
                                         {{ invoice.total_with_tax|floatformat:0|intcomma }} ریال
                                     </strong>
                                 </td>
@@ -124,7 +124,7 @@
                                 <td>
 
                                     <a href="{% url 'accounts:detail_history' invoice.id %}"
-                                       class="invoice-detail-btn">
+                                       class="invoices-detail-btn">
 
                                         مشاهده فاکتور
 

@@ -4,12 +4,12 @@
 {% block title %}نظرات{% endblock %}
 
 {% block body %}
-    <section class="client-section page">
+    <section class="client-section">
 
         <div class="container-fluid">
 
             <!-- Breadcrumb -->
-            <nav class="client-breadcrumb" aria-label="مسیر صفحه">
+            <nav class="site-breadcrumb" aria-label="مسیر صفحه">
 
                 <a href="{% url 'home:homes' %}">
                     خانه
@@ -30,57 +30,6 @@
                 ========================== -->
 
                 <aside class="client-sidebar">
-
-
-                    <!-- Popular Services -->
-
-                    <div class="client-sidebar-box">
-
-                        <h2>
-                            خدمات پربازدید
-                        </h2>
-
-                        <ul class="popular-services">
-
-                            <li>
-                                <a href="#">
-                                    تعمیر یخچال و فریزر
-                                </a>
-                            </li>
-
-                            <li>
-                                <a href="#">
-                                    تعمیر ماشین لباسشویی
-                                </a>
-                            </li>
-
-                            <li>
-                                <a href="#">
-                                    تعمیر ماشین ظرفشویی
-                                </a>
-                            </li>
-
-                            <li>
-                                <a href="#">
-                                    تعمیر کولر گازی
-                                </a>
-                            </li>
-
-                            <li>
-                                <a href="#">
-                                    تعمیر آبسردکن
-                                </a>
-                            </li>
-
-                            <li>
-                                <a href="#">
-                                    تعمیر پکیج و آبگرمکن
-                                </a>
-                            </li>
-
-                        </ul>
-
-                    </div>
 
 
                     <!-- CTA -->
@@ -121,7 +70,7 @@
                         </h2>
 
                         <strong>
-                            {{ avg_rating|floatformat:1 }}
+                            {{ avg_rating|floatformat:1 }} از 5
                         </strong>
 
                         <div class="average-stars">
@@ -230,27 +179,14 @@
                                 <!-- Rating -->
 
                                 <div class="client-rating">
-
                                     {% for i in "12345" %}
-
                                         {% if forloop.counter <= item.rating %}
-
-                                            <i
-                                                    class="bi bi-star-fill"
-                                                    aria-hidden="true"
-                                            ></i>
-
+                                            <i class="bi bi-star-fill" aria-hidden="true"></i>
                                         {% else %}
-
-                                            <i
-                                                    class="bi bi-star"
-                                                    aria-hidden="true"
-                                            ></i>
-
+                                            <i class="bi bi-star" aria-hidden="true"></i>
                                         {% endif %}
-
                                     {% endfor %}
-
+                                    <span class="score">{{ item.rating }}/5</span>
                                 </div>
 
 
