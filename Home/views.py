@@ -5,6 +5,7 @@ from django.core.paginator import Paginator
 from django.template.loader import render_to_string
 from django.http import JsonResponse
 from django.db.models import Avg
+from urllib.parse import unquote
 
 from .models import *
 from .form import *
@@ -80,8 +81,9 @@ def new(request):
         'page_obj': page_obj,
     })
 
-
 def detail_new(request, slug):
+    slug = unquote(slug)
+
     new_detail = get_object_or_404(Sub_news, slug=slug)
     related_articles = Sub_news.objects.exclude(pk=new_detail.pk)[:5]
     all_articles = Sub_news.objects.exclude(pk=new_detail.pk)[:10]
