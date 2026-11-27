@@ -17,6 +17,7 @@ class StaticPagesSitemap(Sitemap):
             'home:comments',
             'home:about',
             'home:contact',
+            'home:clients',
         ]
 
     def location(self, item):

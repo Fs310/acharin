@@ -10,3 +10,4 @@ deployment:
     - /bin/cp templates/_base.html $DEPLOYPATH/templates/_base.html
     - /bin/cp static/js/blog-load-more.js $DEPLOYPATH/static/js/blog-load-more.js
     - /bin/cp static/js/services-load-more.js $DEPLOYPATH/static/js/services-load-more.js
+    - /bin/cp Home/urls.py $DEPLOYPATH/Home/urls.py
