@@ -3,6 +3,7 @@
 {% load jalali_tags %}
 
 {% block title %}{{ new.sub_titer }} | آچارین{% endblock %}
+{% block meta_description %}{{ new.sub_summary|default:new.sub_description|default:new.sub_titer|striptags|truncatechars:155 }}{% endblock %}
 
 {% block body %}
     <section class="blog-detail">

@@ -18,9 +18,26 @@ from django.contrib import admin
 from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
+from django.contrib.sitemaps.views import sitemap
+from django.http import HttpResponse
+from django.urls import reverse
+from django.views.decorators.http import require_GET
+
+from Home.sitemaps import sitemaps
+
+
+@require_GET
+def robots_txt(request):
+    sitemap_url = f"https://acharin.ir{reverse('sitemap')}"
+    return HttpResponse(
+        f"User-agent: *\nAllow: /\nSitemap: {sitemap_url}\n",
+        content_type='text/plain; charset=utf-8',
+    )
 
 
 urlpatterns = [
+                  path('robots.txt', robots_txt, name='robots_txt'),
+                  path('sitemap.xml', sitemap, {'sitemaps': sitemaps}, name='sitemap'),
                   path('admin/', admin.site.urls),
                   path('', include('Home.urls', namespace='home')),
                   path('accounts/', include("accounts.urls", namespace='accounts')),

@@ -7,7 +7,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta name="keywords" content="تعمیر لوازم خانگی، تعمیرات لوازم خانگی، آچارین، مشهد">
     <meta name="description"
-          content="آچارین؛ خدمات تخصصی تعمیر لوازم خانگی در مشهد و خراسان رضوی با اعزام سریع تعمیرکار و ضمانت خدمات.">
+          content="{% block meta_description %}آچارین؛ تعمیر تخصصی لوازم خانگی در مشهد. آشنایی با خدمات تعمیر و ثبت درخواست تعمیرکار.{% endblock %}">
+    {% block robots_meta %}<meta name="robots" content="index,follow">{% endblock %}
+    {% block canonical_meta %}<link rel="canonical" href="https://acharin.ir{% if request.path == '/request/' %}/repair{% else %}{{ request.path }}{% endif %}{% if request.GET.page|add:'0' > 1 %}?page={{ request.GET.page|add:'0' }}{% endif %}">{% endblock %}
     <meta name="author" content="آچارین">
     <link rel="stylesheet" type="text/css" href='{% static "css/bootstrap.rtl.min.css" %}'>
     <link rel="stylesheet" type="text/css" href='{% static "css/bootstrap-icons.css" %}'>

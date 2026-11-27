@@ -22,6 +22,7 @@ INSTALLED_APPS = [
     'django_filters',
     'jalali_date',
     'django.contrib.humanize',
+    'django.contrib.sitemaps',
 ]
 
 MIDDLEWARE = [

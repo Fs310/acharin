@@ -36,19 +36,8 @@ def home(request):
 
 
 def service(request):
-    services = Services.objects.all()
-    width = int(request.GET.get("width", 1920))
-
-    if width >= 1400:
-        per_page = 8
-    elif width >= 992:
-        per_page = 6
-    elif width >= 768:
-        per_page = 4
-    else:
-        per_page = 4
-
-    paginator = Paginator(services, per_page)
+    services = Services.objects.all().order_by('pk')
+    paginator = Paginator(services, 4)
     page_obj = paginator.get_page(request.GET.get('page'))
 
     if request.headers.get("x-requested-with") == "XMLHttpRequest":
@@ -71,20 +60,8 @@ def detail_service(request, id):
 
 
 def new(request):
-    sub_news = Sub_news.objects.all()
-
-    width = int(request.GET.get("width", 1920))
-
-    if width >= 1400:
-        per_page = 8
-    elif width >= 992:
-        per_page = 6
-    elif width >= 768:
-        per_page = 4
-    else:
-        per_page = 4
-
-    paginator = Paginator(sub_news, per_page)
+    sub_news = Sub_news.objects.all().order_by('pk')
+    paginator = Paginator(sub_news, 4)
     page_obj = paginator.get_page(request.GET.get('page'))
 
     if request.headers.get("x-requested-with") == "XMLHttpRequest":
