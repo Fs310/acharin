@@ -1,6 +1,7 @@
 {% extends '_base.html' %}
 {% load static %}
 {% load humanize %}
+{% load jalali_tags %}
 
 {% block title %}پروفایل من | حساب کاربری آچارین{% endblock %}
 {% block meta_description %}مشاهده و ویرایش اطلاعات حساب کاربری آچارین.{% endblock %}
@@ -107,11 +108,9 @@
                             </div>
                             <div class="profile-field">
                                 <label for="date_birthday">تاریخ تولد</label>
-                                {% if profiles.date_birthday %}
-                                    <input type="text" id="date_birthday" name="date_birthday" value="{{ profiles.date_birthday.date }}">
-                                {% else %}
-                                    <input type="date" id="date_birthday" name="date_birthday" value="">
-                                {% endif %}
+                                <input type="text" id="date_birthday" name="date_birthday" inputmode="numeric"
+                                       placeholder="۱۴۰۵/۰۹/۰۷"
+                                       value="{% if form_profile.is_bound %}{{ form_profile.date_birthday.value|default_if_none:'' }}{% else %}{{ profiles.date_birthday|to_jalali:'%Y/%m/%d' }}{% endif %}">
                             </div>
                         </div>
                     </section>
@@ -181,7 +180,7 @@
                             {% for list in list_order|slice:":3" %}
                                 <tr>
                                     <td><span class="invoice-number">#{{ list.id }}</span></td>
-                                    <td>{{ list.date_created.date }}</td>
+                                    <td>{{ list.date_created|to_jalali:"%Y/%m/%d" }}</td>
                                     <td>{{ list.total_with_tax|intcomma }} تومان</td>
                                     <td>
                                         <div class="order-actions">

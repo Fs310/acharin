@@ -2,6 +2,7 @@
 
 {% load static %}
 {% load humanize %}
+{% load jalali_tags %}
 
 {% block title %}فاکتورهای من | حساب کاربری آچارین{% endblock %}
 {% block meta_description %}مشاهده فاکتورهای ثبت‌شده در حساب کاربری آچارین.{% endblock %}
@@ -113,7 +114,7 @@
                                 </td>
 
                                 <td>
-                                    {{ invoice.date_created.date }}
+                                    {{ invoice.date_created|to_jalali:"%Y/%m/%d" }}
                                 </td>
 
                                 <td>

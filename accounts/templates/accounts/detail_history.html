@@ -3,6 +3,7 @@
 {% load static %}
 {% load l10n %}
 {% load humanize %}
+{% load jalali_tags %}
 
 {% block title %}جزئیات فاکتور | حساب کاربری آچارین{% endblock %}
 {% block meta_description %}جزئیات فاکتور در حساب کاربری آچارین.{% endblock %}
@@ -43,7 +44,7 @@
 
                 <div class="invoice-summary-item">
                     <span class="invoice-summary-label">تاریخ فاکتور</span>
-                    <strong>{{ history_detail.date_created.date }}</strong>
+                    <strong>{{ history_detail.date_created|to_jalali:"%Y/%m/%d" }}</strong>
                 </div>
 
                 <div class="invoice-summary-item">

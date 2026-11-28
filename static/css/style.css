@@ -1,6 +1,6 @@
 :root {
     --brand-navy: rgb(14, 46, 101);
-    --brand-orange: rgba(239, 100, 27, 0.85);
+    --brand-orange: rgb(239 100 27 / 0.89);
     --brand-white: #EFF1F5;
 }
 
@@ -1951,6 +1951,7 @@ a, a:hover, a:focus {
     margin-top: 40px;
 }
 
+
 /* =========================================================
    CLIENT REVIEWS PAGE
 ========================================================= */
@@ -1991,6 +1992,7 @@ a, a:hover, a:focus {
     color: var(--brand-navy);
     font-size: 11px;
     font-weight: 600;
+
 }
 
 .client-layout {
@@ -2324,11 +2326,14 @@ a, a:hover, a:focus {
 ========================================================= */
 
 .client-empty {
-    padding: 60px 20px;
+    padding: 20px;
+    width: 290px;
+    justify-self: center;
     text-align: center;
     border: 1px solid #e5ebf2;
     border-radius: 12px;
-    background: #fff;
+    background: #F8fafc;
+    margin-top: 25px;
 }
 
 .client-empty i {
@@ -2339,15 +2344,17 @@ a, a:hover, a:focus {
 .client-empty h2 {
     margin: 12px 0 7px;
     color: #0f172a;
-    font-size: 18px;
+    font-size: 20px;
 }
 
 .client-empty p {
     margin: 0;
     color: #94a3b8;
-    font-size: 12px;
+    font-size: 13px;
 }
-
+.client-empty .btn-box a{
+    background: var(--brand-navy);
+}
 /* =========================================================
    PAGINATION
 ========================================================= */
@@ -2736,6 +2743,7 @@ a, a:hover, a:focus {
     padding: 60px 20px;
     text-align: center;
     color: #64748b;
+    background: #FFFFFF;
 }
 
 .blog-empty i {

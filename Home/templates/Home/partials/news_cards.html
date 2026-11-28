@@ -1,38 +1,40 @@
 {% load jalali_tags %}
+
+
 {% for item in page_obj %}
 
-    <article class="blog-card">
+<article class="blog-card">
 
-        {% if item.sub_img %}
-            <a href="{% url 'home:detail_new' item.slug %}"
-               class="blog-card-image"
-               aria-label="مطالعه مقاله {{ item.sub_titer }}">
-                <img src="{% if item.sub_img_thumb %}{{ item.sub_img_thumb.url }}{% elif item.sub_img.name|slice:":4" == "http" %}{{ item.sub_img.name }}{% else %}{{ item.sub_img.url }}{% endif %}"
+    {% if item.sub_img %}
+    <a href="{% url 'home:detail_new' item.slug %}"
+       class="blog-card-image"
+       aria-label="مطالعه مقاله {{ item.sub_titer }}">
+       <img src="{% if item.sub_img_thumb %}{{ item.sub_img_thumb.url }}{% elif item.sub_img.name|slice:":4" == "http" %}{{ item.sub_img.name }}{% else %}{{ item.sub_img.url }}{% endif %}"
                      alt="{{ item.sub_titer }}"
                      loading="lazy"
                      decoding="async">
-            </a>
-        {% endif %}
+    </a>
+    {% endif %}
 
-        <div class="blog-content">
-            <a href="{% url 'home:detail_new' item.slug %}">
-                <h3>{{ item.sub_titer }}</h3>
-                <p class="blog-summary">{{ item.sub_summary }}</p>
-                <span>مطالعه مقاله</span>
-                <i class="bi bi-arrow-left" aria-hidden="true"></i>
-                <div class="blog-meta">
+    <div class="blog-content">
+        <a href="{% url 'home:detail_new' item.slug %}">
+            <h3>{{ item.sub_titer }}</h3>
+            <p class="blog-summary">{{ item.sub_summary }}</p>
+            <span>مطالعه مقاله</span>
+            <i class="bi bi-arrow-left" aria-hidden="true"></i>
+            <div class="blog-meta">
                     <span>
                         <i class="bi bi-clock" aria-hidden="true"></i>
                         {{ item.reading_time }} دقیقه
                     </span>
-                    <span>
+                <span>
                         <i class="bi bi-calendar3" aria-hidden="true"></i>
                         {{ item.sub_update_date|to_jalali:"%Y/%m/%d" }}
                     </span>
-                </div>
-            </a>
-        </div>
+            </div>
+        </a>
+    </div>
 
-    </article>
+</article>
 
 {% endfor %}
