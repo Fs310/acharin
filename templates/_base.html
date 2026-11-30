@@ -42,8 +42,8 @@
                         <li class="nav-item"><a class="nav-link" href="/">خانه</a></li>
                         <li class="nav-item"><a class="nav-link" href="/service">خدمات</a></li>
                         <li class="nav-item"><a class="nav-link" href="/new">مجله خبری</a></li>
-                        <li class="nav-item"><a class="nav-link" href="{% url 'home:about' %}">درباره ما</a></li>
-                        <li class="nav-item"><a class="nav-link" href="{% url 'home:contact' %}">تماس با ما</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/about">درباره ما</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/contact">تماس با ما</a></li>
                         {% if user.is_staff %}
                             <li class="nav-item dropdown">
                                 <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
@@ -88,7 +88,7 @@
                     </div>
                 </div>
                 <div class="btn-box d-none d-lg-block">
-                    <a href="{% url 'home:clients' %}#request-form" aria-label="ثبت درخواست تعمیر">درخواست تعمیر</a>
+                    <a href="/request" aria-label="ثبت درخواست تعمیر">درخواست تعمیر</a>
                 </div>
             </nav>
         </div>
@@ -118,21 +118,21 @@
             <nav class="footer-titer service" aria-label="خدمات">
                 <h4>خدمات</h4>
                 <ul>
-                    <li><a href="{% url 'home:services' %}">تعمیر یخچال و فریزر</a></li>
-                    <li><a href="{% url 'home:services' %}">تعمیر لباسشویی</a></li>
-                    <li><a href="{% url 'home:services' %}">تعمیر ظرفشویی</a></li>
-                    <li><a href="{% url 'home:services' %}">تعمیر کولر گازی</a></li>
-                    <li><a href="{% url 'home:services' %}">سایر خدمات</a></li>
+                    <li><a href="/detail_service/4">تعمیر یخچال و فریزر</a></li>
+                    <li><a href="/detail_service/3">تعمیر لباسشویی</a></li>
+                    <li><a href="/detail_service/6">تعمیر ظرفشویی</a></li>
+                    <li><a href="/service">تعمیر کولر گازی</a></li>
+                    <li><a href="/service">سایر خدمات</a></li>
                 </ul>
             </nav>
             <nav class="footer-titer menus" aria-label="دسترسی سریع">
                 <h4>لینک ها</h4>
                 <ul>
-                    <li><a href="{% url 'home:homes' %}">خانه</a></li>
-                    <li><a href="{% url 'home:services' %}">خدمات</a></li>
-                    <li><a href="{% url 'home:about' %}">درباره ما</a></li>
-                    <li><a href="{% url 'home:contact' %}">تماس با ما</a></li>
-                    <li><a href="{% url 'home:clients' %}#request-form">ثبت درخواست تعمیر</a></li>
+                    <li><a href="/">خانه</a></li>
+                    <li><a href="/services}">خدمات</a></li>
+                    <li><a href="/home:about">درباره ما</a></li>
+                    <li><a href="/contact">تماس با ما</a></li>
+                    <li><a href="/request">ثبت درخواست تعمیر</a></li>
                 </ul>
             </nav>
             <section class="footer-titer social">
