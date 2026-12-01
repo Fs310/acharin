@@ -1,5 +1,25 @@
 {% if messages %}
-    {% for msg in messages %}
-        <h4 {% if msg.tags %}class="alert alert-{{ msg.tags }}"{% endif %}>{{ msg }}</h4>
+<div class="toast-container" id="toast-container">
+    {% for message in messages %}
+    <div class="toast-message {{ message.tags }}" role="alert">
+
+        <span class="toast-icon">
+            {% if message.tags == 'success' %}
+                <i class="bi bi-check-circle-fill"></i>
+            {% elif message.tags == 'error' %}
+                <i class="bi bi-exclamation-circle-fill"></i>
+            {% else %}
+                <i class="bi bi-info-circle-fill"></i>
+            {% endif %}
+        </span>
+
+        <span class="toast-text">{{ message }}</span>
+
+        <button class="toast-close" type="button" aria-label="بستن">
+            &times;
+        </button>
+
+    </div>
     {% endfor %}
+</div>
 {% endif %}

@@ -68,7 +68,7 @@ class Client(models.Model):
     user = models.OneToOneField(User, on_delete=models.SET_NULL, null=True, blank=True, related_name='client',
                                 verbose_name='کاربر')
     Cname = models.CharField(max_length=100, verbose_name='نام و نام خانوادگی مشتری')
-    tel = models.CharField(max_length=11, unique=True, verbose_name='شماره تماس')
+    tel = models.CharField(max_length=15, unique=True, verbose_name='شماره تماس')
 
     class Meta:
         verbose_name = 'مشتری'

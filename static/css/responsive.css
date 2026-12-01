@@ -11746,3 +11746,18 @@
 }
 
 
+/* موبایل */
+@media (max-width: 576px) {
+    .toast-container {
+        top: 15px;
+        left: 15px;
+        right: 15px;
+    }
+
+    .toast-message {
+        min-width: unset;
+        max-width: unset;
+        width: 100%;
+        padding: 13px 15px;
+    }
+}

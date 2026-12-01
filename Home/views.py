@@ -26,7 +26,6 @@ def home(request):
     service = Services.objects.all()[:5]
     news = Sub_news.objects.all()[:4]
     review = Review.objects.filter(is_approved=True).select_related('factor__client_fact', 'service')[:5]
-
     return render(request, 'Home/home.html', {
         'service': service,
         'form_user': form_user,
@@ -81,6 +80,7 @@ def new(request):
         'page_obj': page_obj,
     })
 
+
 def detail_new(request, slug):
     slug = unquote(slug)
 
@@ -111,7 +111,13 @@ def clients(request):
         client_form = ClientForm(request.POST)
         request_form = ServiceRequestForm(request.POST)
 
-        if client_form.is_valid() and request_form.is_valid():
+        client_valid = client_form.is_valid()
+        request_valid = request_form.is_valid()
+
+        print("CLIENT ERRORS:", client_form.errors)
+        print("REQUEST ERRORS:", request_form.errors)
+
+        if client_valid and request_valid:
             tel = client_form.cleaned_data['tel']
             cname = client_form.cleaned_data['Cname']
             today = timezone.localdate()
@@ -150,7 +156,8 @@ def clients(request):
 
 
 def comments(request):
-    comment = Review.objects.filter(is_approved=True).select_related('factor__client_fact', 'service').order_by('-created_at')
+    comment = Review.objects.filter(is_approved=True).select_related('factor__client_fact', 'service').order_by(
+        '-created_at')
     avg_rating = comment.aggregate(average=Avg('rating'))['average']
     paginator = Paginator(comment, 6)
     page_obj = paginator.get_page(request.GET.get('page'))

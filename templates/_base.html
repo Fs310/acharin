@@ -8,8 +8,13 @@
     <meta name="keywords" content="تعمیر لوازم خانگی، تعمیرات لوازم خانگی، آچارین، مشهد">
     <meta name="description"
           content="{% block meta_description %}آچارین؛ تعمیر تخصصی لوازم خانگی در مشهد. آشنایی با خدمات تعمیر و ثبت درخواست تعمیرکار.{% endblock %}">
-    {% block robots_meta %}<meta name="robots" content="index,follow">{% endblock %}
-    {% block canonical_meta %}<link rel="canonical" href="https://acharin.ir{% if request.path_info == '/repair' %}/request/{% else %}{{ request.path_info }}{% endif %}{% if request.GET.page|add:'0' > 1 %}?page={{ request.GET.page|add:'0' }}{% endif %}">{% endblock %}
+    {% block robots_meta %}
+    <meta name="robots" content="index,follow">
+    {% endblock %}
+    {% block canonical_meta %}
+    <link rel="canonical"
+          href="https://acharin.ir{% if request.path_info == '/repair' %}/request/{% else %}{{ request.path_info }}{% endif %}{% if request.GET.page|add:'0' > 1 %}?page={{ request.GET.page|add:'0' }}{% endif %}">
+    {% endblock %}
     <meta name="author" content="آچارین">
     <link rel="stylesheet" type="text/css" href='{% static "css/bootstrap.rtl.min.css" %}'>
     <link rel="stylesheet" type="text/css" href='{% static "css/bootstrap-icons.css" %}'>
@@ -23,6 +28,7 @@
 <body>
 
 <div class="hero_area">
+
     <header class="header_section">
         <div class="container-fluid">
             <nav class="navbar navbar-expand-lg custom_nav-container w-100" aria-label="منوی اصلی سایت">
@@ -45,41 +51,50 @@
                         <li class="nav-item"><a class="nav-link" href="/about">درباره ما</a></li>
                         <li class="nav-item"><a class="nav-link" href="/contact">تماس با ما</a></li>
                         {% if user.is_staff %}
-                            <li class="nav-item dropdown">
-                                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
-                                   aria-expanded="false" aria-label="منوی ادمین">کاربر (ادمین)</a>
-                                <ul class="dropdown-menu">
-                                    <li class="admin-menu-item">
-                                        <button type="button" class="dropdown-item admin-menu-toggle"
-                                                aria-expanded="false">مدیریت سایت <i class="bi bi-chevron-left"
-                                                                                     aria-hidden="true"></i></button>
-                                        <ul class="admin-submenu">
-                                            <li><a class="dropdown-item" href="{% url 'home:management_list' 'services' %}">خدمات</a></li>
-                                            <li><a class="dropdown-item" href="{% url 'home:management_list' 'articles' %}">مقالات</a></li>
-                                            <li><a class="dropdown-item" href="{% url 'home:management_list' 'reviews' %}">نظرات</a></li>
-                                            <li><a class="dropdown-item" href="{% url 'home:management_list' 'service-requests' %}">درخواست‌های تعمیر</a></li>
-                                            <li><a class="dropdown-item" href="{% url 'home:management_list' 'clients' %}">مشتریان</a></li>
-                                            <li><a class="dropdown-item" href="{% url 'home:management_list' 'factors' %}">فاکتورها</a></li>
-                                            <li><a class="dropdown-item" href="{% url 'home:management_list' 'parts' %}">قطعات</a></li>
-                                        </ul>
-                                    </li>
-                                    <li><a class="dropdown-item" href="{% url 'admin:index' %}">پنل مدیریت</a></li>
-                                    <li><a class="dropdown-item" href="{% url 'accounts:logout_user' %}">خروج</a></li>
-                                </ul>
-                            </li>
-{#                        {% elif user.is_authenticated %}#}
-                            <li class="nav-item dropdown">
-                                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
-                                   aria-expanded="false" aria-label="منوی کاربری">کاربر ({{ user.username }})</a>
-                                <ul class="dropdown-menu">
-                                    <li><a class="dropdown-item" href="{% url 'accounts:profile' %}">اطلاعات شخصی</a></li>
-                                    <li><a class="dropdown-item" href="{% url 'accounts:history' %}">تاریخچه فاکتورها</a></li>
-                                    <li><a class="dropdown-item" href="{% url 'accounts:logout_user' %}">خروج</a></li>
-                                </ul>
-                            </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                               aria-expanded="false" aria-label="منوی ادمین">کاربر (ادمین)</a>
+                            <ul class="dropdown-menu">
+                                <li class="admin-menu-item">
+                                    <button type="button" class="dropdown-item admin-menu-toggle"
+                                            aria-expanded="false">مدیریت سایت <i class="bi bi-chevron-left"
+                                                                                 aria-hidden="true"></i></button>
+                                    <ul class="admin-submenu">
+                                        <li><a class="dropdown-item" href="{% url 'home:management_list' 'services' %}">خدمات</a>
+                                        </li>
+                                        <li><a class="dropdown-item" href="{% url 'home:management_list' 'articles' %}">مقالات</a>
+                                        </li>
+                                        <li><a class="dropdown-item" href="{% url 'home:management_list' 'reviews' %}">نظرات</a>
+                                        </li>
+                                        <li><a class="dropdown-item"
+                                               href="{% url 'home:management_list' 'service-requests' %}">درخواست‌های
+                                            تعمیر</a></li>
+                                        <li><a class="dropdown-item" href="{% url 'home:management_list' 'clients' %}">مشتریان</a>
+                                        </li>
+                                        <li><a class="dropdown-item" href="{% url 'home:management_list' 'factors' %}">فاکتورها</a>
+                                        </li>
+                                        <li><a class="dropdown-item" href="{% url 'home:management_list' 'parts' %}">قطعات</a>
+                                        </li>
+                                    </ul>
+                                </li>
+                                <li><a class="dropdown-item" href="{% url 'admin:index' %}">پنل مدیریت</a></li>
+                                <li><a class="dropdown-item" href="{% url 'accounts:logout_user' %}">خروج</a></li>
+                            </ul>
+                        </li>
+                        {# {% elif user.is_authenticated %}#}
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                               aria-expanded="false" aria-label="منوی کاربری">کاربر ({{ user.username }})</a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="{% url 'accounts:profile' %}">اطلاعات شخصی</a></li>
+                                <li><a class="dropdown-item" href="{% url 'accounts:history' %}">تاریخچه فاکتورها</a>
+                                </li>
+                                <li><a class="dropdown-item" href="{% url 'accounts:logout_user' %}">خروج</a></li>
+                            </ul>
+                        </li>
                         {% else %}
-                            <li class="nav-item"><a class="nav-link" href="{% url 'accounts:login' %}"
-                                                    aria-label="ورود یا ایجاد حساب کاربری">ورود / ایجاد حساب کاربری</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{% url 'accounts:login' %}"
+                                                aria-label="ورود یا ایجاد حساب کاربری">ورود / ایجاد حساب کاربری</a></li>
                         {% endif %}
                     </ul>
                     <div class="mobile-nav-footer d-lg-none">
@@ -94,8 +109,7 @@
         </div>
     </header>
 </div>
-
-{% include 'messages.html' %}
+ {% include 'messages.html' %}
 {% block body %}{% endblock %}
 
 <footer class="footer_section">
@@ -105,12 +119,16 @@
                 <h4>اطلاعات تماس</h4>
                 <address class="icons">
                     <div class="icon"><i class="bi bi-phone" aria-hidden="true"></i><a href="tel:09354393735"
-                                                                                       aria-label="تماس با شماره 09354393735">09354393735</a></div>
+                                                                                       aria-label="تماس با شماره 09354393735">09354393735</a>
+                    </div>
                     <div class="icon"><i class="bi bi-telephone" aria-hidden="true"></i><a href="tel:09915275887"
-                                                                                           aria-label="تماس با شماره 09915275887">09915275887</a></div>
+                                                                                           aria-label="تماس با شماره 09915275887">09915275887</a>
+                    </div>
                     <div class="icon"><i class="bi bi-pin-map" aria-hidden="true"></i><a href="https://maps.google.com/"
-                                                                                         target="_blank" rel="noopener noreferrer"
-                                                                                         aria-label="نمایش آدرس روی نقشه">-مشهد - بلوار جانباز - جانباز 7 - منفرد 9- پلاک 168</a></div>
+                                                                                         target="_blank"
+                                                                                         rel="noopener noreferrer"
+                                                                                         aria-label="نمایش آدرس روی نقشه">-مشهد
+                        - بلوار جانباز - جانباز 7 - منفرد 9- پلاک 168</a></div>
                     <div class="icon"><i class="bi bi-envelope-paper" aria-hidden="true"></i><a
                             href="mailto:salar@acharin.ir" aria-label="ارسال ایمیل">salar@acharin.ir</a></div>
                 </address>
@@ -140,7 +158,8 @@
                 <p>ارائه خدمات تخصصی تعمیر لوازم خانگی در خراسان رضوی با اعزام سریع تعمیرکار و ضمانت خدمات.</p>
                 <div class="social-box">
                     <div class="box">
-                        <a href="#" aria-label="اینستاگرام آچارین"><i class="bi bi-instagram" aria-hidden="true"></i></a>
+                        <a href="#" aria-label="اینستاگرام آچارین"><i class="bi bi-instagram"
+                                                                      aria-hidden="true"></i></a>
                         <a href="#" aria-label="تلگرام آچارین"><i class="bi bi-telegram" aria-hidden="true"></i></a>
                         <a href="#" aria-label="واتساپ آچارین"><i class="bi bi-whatsapp" aria-hidden="true"></i></a>
                         <a href="#" aria-label="گوگل"><i class="bi bi-google" aria-hidden="true"></i></a>
@@ -177,5 +196,29 @@
         });
     });
 </script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    document.querySelectorAll(".toast-message").forEach(function (toast) {
+
+        const closeBtn = toast.querySelector(".toast-close");
+
+        function closeToast() {
+            if (toast.classList.contains("toast-hide")) return;
+
+            toast.classList.add("toast-hide");
+
+            setTimeout(function () {
+                toast.remove();
+            }, 300);
+        }
+
+        if (closeBtn) {
+            closeBtn.addEventListener("click", closeToast);
+        }
+
+        setTimeout(closeToast, 4500);
+    });
+
+});
 </body>
 </html>

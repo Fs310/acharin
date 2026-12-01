@@ -6594,3 +6594,113 @@ input, textarea, select, button {
 }
 
 
+/* =========================
+   Toast Notifications
+========================= */
+
+.toast-container {
+    position: fixed!important;
+    left: 42px!important;
+    z-index: 99999!important;
+    display: flex!important;
+    flex-direction: column!important;
+    gap: 12px!important;
+    pointer-events: none!important;
+}
+.toast-message {
+    min-width: 280px;
+    max-width: 380px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 18px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(14, 46, 101, 0.13);
+    border-right: 4px solid #0E2E65;
+    direction: rtl;
+    font-family: inherit;
+    color: #333;
+    pointer-events: auto;
+
+    opacity: 0;
+    transform: translateX(-30px);
+    animation: toast-show 0.4s ease forwards;
+}
+
+.toast-message.success {
+    border-right-color: #22a06b;
+}
+
+.toast-message.error {
+    border-right-color: #dc3545;
+}
+
+.toast-message.warning {
+    border-right-color: #EF641B;
+}
+
+.toast-message.info {
+    border-right-color: #0E2E65;
+}
+
+.toast-icon {
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.toast-message.success .toast-icon {
+    color: #22a06b;
+}
+
+.toast-message.error .toast-icon {
+    color: #dc3545;
+}
+
+.toast-message.warning .toast-icon {
+    color: #EF641B;
+}
+
+.toast-message.info .toast-icon {
+    color: #0E2E65;
+}
+
+.toast-text {
+    flex: 1;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.toast-close {
+    border: none;
+    background: transparent;
+    color: #999;
+    font-size: 22px;
+    cursor: pointer;
+    padding: 0;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.toast-close:hover {
+    color: #333;
+}
+
+.toast-message.toast-hide {
+    animation: toast-hide 0.3s ease forwards;
+}
+
+@keyframes toast-show {
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes toast-hide {
+    to {
+        opacity: 0;
+        transform: translateX(-25px);
+    }
+}
+
