@@ -2,8 +2,13 @@ venv/
 .venv/
 __pycache__/
 *.pyc
-db.sqlite3
 .env
 media/
 .vscode/
 .idea/
+
+# SQLite database files
+*.sqlite3
+*.sqlite3-journal
+*.sqlite3-wal
+*.sqlite3-shm

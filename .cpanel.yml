@@ -2,12 +2,18 @@
 deployment:
   tasks:
     - export DEPLOYPATH=/home/acharinir/acharin
-    - /bin/cp -R Home/templates/. $DEPLOYPATH/Home/templates/
-    - /bin/cp Home/views.py $DEPLOYPATH/Home/views.py
-    - /bin/cp Home/sitemaps.py $DEPLOYPATH/Home/sitemaps.py
-    - /bin/cp -R accounts/templates/. $DEPLOYPATH/accounts/templates/
-    - /bin/cp config/urls.py $DEPLOYPATH/config/urls.py
-    - /bin/cp templates/_base.html $DEPLOYPATH/templates/_base.html
-    - /bin/cp static/js/blog-load-more.js $DEPLOYPATH/static/js/blog-load-more.js
-    - /bin/cp static/js/services-load-more.js $DEPLOYPATH/static/js/services-load-more.js
-    - /bin/cp Home/urls.py $DEPLOYPATH/Home/urls.py
+
+    - /bin/mkdir -p "$DEPLOYPATH/Home" "$DEPLOYPATH/accounts" "$DEPLOYPATH/coupon" "$DEPLOYPATH/config" "$DEPLOYPATH/static" "$DEPLOYPATH/templates"
+
+    - /bin/cp -R Home/. "$DEPLOYPATH/Home/"
+    - /bin/cp -R accounts/. "$DEPLOYPATH/accounts/"
+    - /bin/cp -R coupon/. "$DEPLOYPATH/coupon/"
+
+    - /bin/cp config/urls.py "$DEPLOYPATH/config/urls.py"
+    - /bin/cp manage.py "$DEPLOYPATH/manage.py"
+    - /bin/cp requirements.txt "$DEPLOYPATH/requirements.txt"
+
+    - /bin/cp -R static/. "$DEPLOYPATH/static/"
+    - /bin/cp -R templates/. "$DEPLOYPATH/templates/"
+
+    - cd "$DEPLOYPATH" && /home/acharinir/virtualenv/acharin/3.12/bin/python manage.py collectstatic --noinput
