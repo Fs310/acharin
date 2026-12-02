@@ -209,26 +209,28 @@
 <script>
 document.addEventListener("DOMContentLoaded", function () {
 
-document.querySelectorAll(".toast-message").forEach(function (toast) {
+    document.querySelectorAll(".toast-message").forEach(function (toast) {
 
-const closeBtn = toast.querySelector(".toast-close");
+        const closeBtn = toast.querySelector(".toast-close");
+        let closed = false;
 
-function closeToast() {
-if (toast.classList.contains("toast-hide")) return;
+        function closeToast() {
+            if (closed) return;
 
-toast.classList.add("toast-hide");
+            closed = true;
+            toast.classList.add("toast-hide");
 
-setTimeout(function () {
-toast.remove();
-}, 300);
-}
+            setTimeout(function () {
+                toast.remove();
+            }, 300);
+        }
 
-if (closeBtn) {
-closeBtn.addEventListener("click", closeToast);
-}
+        if (closeBtn) {
+            closeBtn.addEventListener("click", closeToast);
+        }
 
-setTimeout(closeToast, 4500);
-});
+        setTimeout(closeToast, 4500);
+    });
 
 });
 </script>
