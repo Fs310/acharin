@@ -10,6 +10,12 @@ from urllib.parse import unquote
 from .models import *
 from .form import *
 from accounts.models import *
+import logging
+
+from django.conf import settings
+from django.core.mail import send_mail
+
+logger = logging.getLogger(__name__)
 
 
 def home(request):
@@ -134,15 +140,75 @@ def clients(request):
                 client.user = request.user
                 client.save(update_fields=['user'])
 
-            if ServiceRequest.objects.filter(client=client, request_date=today).exists():
-                messages.error(request, 'شما امروز قبلاً یک درخواست ثبت کرده‌اید.')
+            if ServiceRequest.objects.filter(
+                    client=client,
+                    request_date=today
+            ).exists():
+                messages.error(
+                    request,
+                    'شما امروز قبلاً یک درخواست ثبت کرده‌اید.'
+                )
                 return redirect('home:homes')
 
             service_request = request_form.save(commit=False)
             service_request.client = client
             service_request.save()
 
-            messages.success(request, 'درخواست شما با موفقیت ثبت شد.')
+            # ساخت جزئیات درخواست از روی فیلدهای فرم
+            request_details = []
+
+            for field_name, value in request_form.cleaned_data.items():
+                field = request_form.fields[field_name]
+
+                if field.widget.is_hidden or value is None or value == '':
+                    continue
+
+                display_method = getattr(
+                    service_request,
+                    f'get_{field_name}_display',
+                    None
+                )
+
+                if callable(display_method):
+                    value = display_method()
+                elif isinstance(value, (list, tuple)):
+                    value = ', '.join(map(str, value))
+
+                request_details.append(
+                    f"{field.label or field_name}: {value}"
+                )
+
+            email_body = f"""
+یک درخواست تعمیر جدید در اچارین ثبت شده است.
+
+نام مشتری: {cname}
+شماره تماس: {tel}
+
+جزئیات درخواست:
+{chr(10).join(request_details)}
+
+تاریخ ثبت: {timezone.localtime().strftime('%Y-%m-%d %H:%M')}
+"""
+
+            # ارسال ایمیل اطلاع‌رسانی به کارفرما
+            try:
+                send_mail(
+                    subject='درخواست تعمیر جدید - اچارین',
+                    message=email_body,
+                    from_email=settings.DEFAULT_FROM_EMAIL,
+                    recipient_list=['masoodsalar68@gmail.com'],
+                    fail_silently=False,
+                )
+            except Exception:
+                logger.exception(
+                    "Failed to send service request notification email."
+                )
+
+            messages.success(
+                request,
+                'درخواست شما با موفقیت ثبت شد.'
+            )
+
             return redirect('home:homes')
 
     else:
