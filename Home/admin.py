@@ -1,6 +1,12 @@
 from django.contrib import admin
 from .models import *
 
+@admin.register(ContactMessage)
+class ContactMessageAdmin(admin.ModelAdmin):
+    list_display = ('name', 'phone', 'created_at', 'is_read')
+    list_filter = ('is_read', 'created_at')
+    search_fields = ('name', 'phone', 'message')
+    readonly_fields = ('created_at',)
 
 class ServiceItemInline(admin.TabularInline):
     model = ServiceItem
@@ -18,8 +24,8 @@ class ServiceItemAdmin(admin.ModelAdmin):
 
 
 class Sub_newAdmin(admin.ModelAdmin):
-    list_display = ('sub_titer', 'is_published', 'reading_time', 'sub_create_date')
-    list_filter = ('is_published', 'reading_time')
+    list_display = ('sub_titer', 'reading_time', 'sub_create_date')
+    list_filter = ('reading_time', 'sub_create_date')
     search_fields = ('sub_titer', 'sub_summary', 'sub_description')
 
 

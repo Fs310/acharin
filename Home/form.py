@@ -66,6 +66,29 @@ class ReviewForm(forms.ModelForm):
                 'placeholder': 'تجربه خود از دریافت این خدمت را برای ما بنویسید...',
             }),
         }
+class ContactMessageForm(forms.ModelForm):
+    class Meta:
+        model = ContactMessage
+        fields = ['name', 'phone', 'message']
 
+        widgets = {
+            'name': forms.TextInput(attrs={
+                'id': 'contact-name',
+                'placeholder': 'نام و نام خانوادگی',
+                'autocomplete': 'name',
+            }),
+            'phone': forms.TextInput(attrs={
+                'id': 'contact-phone',
+                'placeholder': 'شماره تماس',
+                'autocomplete': 'tel',
+                'dir': 'ltr',
+                'type': 'tel',
+            }),
+            'message': forms.Textarea(attrs={
+                'id': 'contact-message',
+                'placeholder': 'پیام خود را بنویسید...',
+                'rows': 5,
+            }),
+        }
 # class TrackingCodeForm(forms.Form):
 #     code = forms.CharField(label='کدپیگیری')

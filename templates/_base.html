@@ -12,8 +12,6 @@
     <meta name="robots" content="index,follow">
     {% endblock %}
     {% block canonical_meta %}
-    <link rel="canonical"
-          href="https://acharin.ir{% if request.path_info == '/repair' %}/request/{% else %}{{ request.path_info }}{% endif %}{% if request.GET.page|add:'0' > 1 %}?page={{ request.GET.page|add:'0' }}{% endif %}">
     {% endblock %}
     <meta name="author" content="آچارین">
     <link rel="stylesheet" type="text/css" href='{% static "css/bootstrap.rtl.min.css" %}'>
@@ -137,10 +135,10 @@
                     <div class="icon"><i class="bi bi-pin-map" aria-hidden="true"></i><a href="https://maps.google.com/"
                                                                                          target="_blank"
                                                                                          rel="noopener noreferrer"
-                                                                                         aria-label="نمایش آدرس روی نقشه">-مشهد
-                        - بلوار جانباز - جانباز 7 - منفرد 9- پلاک 168</a></div>
+                                                                                         aria-label="نمایش آدرس روی نقشه">
+                         مشهد - جانباز 7 - منفرد 9 - پلاک 168</a></div>
                     <div class="icon"><i class="bi bi-envelope-paper" aria-hidden="true"></i><a
-                            href="mailto:salar@acharin.ir" aria-label="ارسال ایمیل">salar@acharin.ir</a></div>
+                            href="mailto:salar@acharin.ir" aria-label="ارسال ایمیل">salar@acharin.com</a></div>
                 </address>
             </section>
             <nav class="footer-titer service" aria-label="خدمات">

@@ -40,11 +40,10 @@ class ServiceItem(models.Model):
 class Sub_news(models.Model):
     sub_titer = models.CharField(max_length=50, null=True, blank=True, verbose_name='عنوان')
     slug = models.SlugField(unique=True, blank=True, allow_unicode=True)
-    sub_summary = models.TextField(max_length=50, blank=True, null=True, verbose_name='شرح مختصر')
+    sub_summary = models.TextField(max_length=300, blank=True, null=True, verbose_name='شرح مختصر')
     sub_description = models.TextField(blank=True, null=True, verbose_name='توضیحات')
     sub_create_date = models.DateTimeField(auto_now_add=True, verbose_name='تاریخ ایجاد')
     sub_update_date = models.DateTimeField(auto_now=True, verbose_name='تاریخ ویرایش')
-    is_published = models.BooleanField(default=False)
     reading_time = models.PositiveSmallIntegerField(default=5, verbose_name='زمان مطالعه (دقیقه)')
     views = models.CharField(null=True, blank=True, verbose_name='تعداد مشاهده')
     sub_img = models.ImageField(upload_to='blog', null=True, blank=True, verbose_name='تصویر سرویس')
@@ -244,3 +243,19 @@ class Review(models.Model):
 
     def __str__(self):
         return self.msg[:20]
+
+
+class ContactMessage(models.Model):
+    name = models.CharField(max_length=100, verbose_name='نام و نام خانوادگی')
+    phone = models.CharField(max_length=15, verbose_name='شماره تماس')
+    message = models.TextField(max_length=2000, verbose_name='متن پیام')
+    created_at = models.DateTimeField(auto_now_add=True, verbose_name='تاریخ ارسال')
+    is_read = models.BooleanField(default=False, verbose_name='خوانده شده')
+
+    class Meta:
+        verbose_name = 'پیام تماس'
+        verbose_name_plural = 'پیام‌های تماس'
+        ordering = ['-created_at']
+
+    def __str__(self):
+        return f'{self.name} - {self.phone}'

@@ -238,4 +238,24 @@ def about(request):
 
 
 def contact(request):
-    return render(request, 'Home/contact.html')
+    if request.method == 'POST':
+        form = ContactMessageForm(request.POST)
+
+        if form.is_valid():
+            form.save()
+            messages.success(
+                request,
+                'پیام شما با موفقیت ارسال شد.'
+            )
+            return redirect('home:contact')
+
+        messages.error(
+            request,
+            'لطفاً اطلاعات واردشده را بررسی کنید.'
+        )
+    else:
+        form = ContactMessageForm()
+
+    return render(request, 'Home/contact.html', {
+        'form': form
+    })

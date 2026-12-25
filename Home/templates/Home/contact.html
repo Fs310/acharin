@@ -32,23 +32,32 @@
                     <h2 id="contact-form-title">ارسال پیام</h2>
                     <p>سوال یا درخواست خود را برای ما ارسال کنید.</p>
                 </header>
-                <form>
-                    <div class="form-group">
-                        <label for="contact-name">نام و نام خانوادگی</label>
-                        <input id="contact-name" type="text" name="name" placeholder="نام و نام خانوادگی"
-                               autocomplete="name">
-                    </div>
-                    <div class="form-group">
-                        <label for="contact-phone">شماره تماس</label>
-                        <input id="contact-phone" type="tel" name="phone" placeholder="شماره تماس" autocomplete="tel"
-                               dir="ltr">
-                    </div>
-                    <div class="form-group">
-                        <label for="contact-message">پیام شما</label>
-                        <textarea id="contact-message" name="message" placeholder="پیام خود را بنویسید..."></textarea>
-                    </div>
-                    <button type="submit"><i class="bi bi-send" aria-hidden="true"></i> ارسال پیام</button>
-                </form>
+                    <form method="POST">
+    {% csrf_token %}
+
+    <div class="form-group">
+        <label for="contact-name">نام و نام خانوادگی</label>
+        {{ form.name }}
+        {{ form.name.errors }}
+    </div>
+
+    <div class="form-group">
+        <label for="contact-phone">شماره تماس</label>
+        {{ form.phone }}
+        {{ form.phone.errors }}
+    </div>
+
+    <div class="form-group">
+        <label for="contact-message">پیام شما</label>
+        {{ form.message }}
+        {{ form.message.errors }}
+    </div>
+
+    <button type="submit">
+        <i class="bi bi-send" aria-hidden="true"></i>
+        ارسال پیام
+    </button>
+</form>
             </section>
 
             <section class="contact-info" aria-labelledby="contact-info-title">
@@ -57,9 +66,9 @@
                     <p>برای دریافت مشاوره و ثبت درخواست با ما در ارتباط باشید.</p>
                 </header>
                 <div class="info-list">
-                    <a class="info-box" href="tel:05112345678">
+                    <a class="info-box" href="tel:09915275887">
                         <span class="info-icon"><i class="bi bi-telephone" aria-hidden="true"></i></span>
-                        <span class="info-content"><strong>تلفن ثابت</strong><span dir="ltr">051-12345678</span></span>
+                        <span class="info-content"><strong>تلفن همراه</strong><span dir="ltr">09915275887</span></span>
                     </a>
                     <a class="info-box" href="tel:09354393735">
                         <span class="info-icon"><i class="bi bi-phone" aria-hidden="true"></i></span>
@@ -68,11 +77,11 @@
                     </a>
                     <div class="info-box">
                         <span class="info-icon"><i class="bi bi-geo-alt" aria-hidden="true"></i></span>
-                        <span class="info-content"><strong>آدرس</strong><span>مشهد - بلوار جانباز</span></span>
+                        <span class="info-content"><strong>آدرس</strong><span>مشهد - بلوار جانباز - جانباز 7 - منفرد 9 - پلاک 168</span></span>
                     </div>
-                    <a class="info-box" href="mailto:info@example.com">
+                    <a class="info-box" href="mailto:salar@acharin.com">
                         <span class="info-icon"><i class="bi bi-envelope" aria-hidden="true"></i></span>
-                        <span class="info-content"><strong>ایمیل</strong><span>info@example.com</span></span>
+                        <span class="info-content"><strong>ایمیل</strong><span>salar@acharin.com</span></span>
                     </a>
                 </div>
             </section>
@@ -87,8 +96,8 @@
         <h2 class="cta-title" id="cta-title">خدمات مورد نظر خود را پیدا نکردید؟</h2>
         <p class="cta-text">با ما تماس بگیرید تا در سریع‌ترین زمان با شما ارتباط بگیریم.</p>
         <div class="btn-box">
-            <a href="tel:09353593735" class="tel-btn" aria-label="تماس با شماره ۰۹۳۵۳۵۹۳۷۳۵">۰۹۳۵۳۵۹۳۷۳۵ <i class="bi bi-telephone-fill" aria-hidden="true"></i></a>
-            <a class="form-btn" href="{% url 'home:clients' %}#request-form" aria-label="ثبت درخواست تعمیر"><i class="bi bi-chat-right-text-fill" aria-hidden="true"></i> ثبت درخواست تعمیر</a>
+            <a href="tel:09354393735" class="tel-btn" aria-label="تماس با شماره 09354393735">09354393735 <i class="bi bi-telephone-fill" aria-hidden="true"></i></a>
+            <a class="form-btn" href="{% url 'home:clients' %}" aria-label="ثبت درخواست تعمیر"><i class="bi bi-chat-right-text-fill" aria-hidden="true"></i> ثبت درخواست تعمیر</a>
         </div>
     </div>
 </section>
