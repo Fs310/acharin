@@ -11,9 +11,7 @@
     {% block robots_meta %}
     <meta name="robots" content="index,follow">
     {% endblock %}
-{% block canonical_meta %}
 <link rel="canonical" href="https://acharin.ir{{ request.path }}{% if request.GET.page %}?page={{ request.GET.page|urlencode }}{% endif %}">
-{% endblock %}
     <meta name="author" content="آچارین">
     <link rel="stylesheet" type="text/css" href='{% static "css/bootstrap.rtl.min.css" %}'>
     <link rel="stylesheet" type="text/css" href='{% static "css/bootstrap-icons.css" %}'>
